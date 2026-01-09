@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Додати оцінку</title>
+</head>
+<body>
+    <h1>Внесення нової оцінки</h1>
+    
+    <form method="post">
+        
+        <label for="student">Студент:</label><br>
+        <select name="student_id" id="student" required>
+            {% for student in students %}
+                <option value="{{ student['id'] }}">{{ student['name'] }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="course">Дисципліна:</label><br>
+        <select name="course_id" id="course" required>
+            {% for course in courses %}
+                <option value="{{ course['id'] }}">{{ course['title'] }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="grade">Оцінка:</label><br>
+        <input type="number" name="grade" id="grade" min="0" max="100" required>
+        <br><br>
+
+        <button type="submit">Зберегти оцінку</button>
+    </form>
+
+    <br>
+    <a href="/grades">Назад до журналу оцінок</a>
+</body>
+</html>

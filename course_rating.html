@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Рейтинг</title></head>
+<body>
+    <h1>Рейтинг з дисципліни: {{ course['title'] }}</h1>
+    <a href="/courses">Назад до курсів</a>
+    <table border="1">
+        <tr>
+            <th>Місце</th>
+            <th>Студент</th>
+            <th>Бал</th>
+        </tr>
+        {% for row in ratings %}
+        <tr>
+            <td>{{ loop.index }}</td> 
+            <td>{{ row['name'] }}</td>
+            <td>{{ row['value'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Оцінки студента</title></head>
+<body>
+    <h1>Оцінки студента: {{ student['name'] }}</h1>
+    <a href="/students">Назад до списку</a>
+    <table border="1">
+        <tr>
+            <th>Дисципліна</th>
+            <th>Оцінка</th>
+        </tr>
+        {% for grade in grades %}
+        <tr>
+            <td>{{ grade['title'] }}</td>
+            <td>{{ grade['value'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

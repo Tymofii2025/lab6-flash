@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Дисципліни</title></head>
+<body>
+    <h1>Навчальні дисципліни</h1>
+    <a href="/students">Список студентів</a>
+    <ul>
+        {% for course in courses %}
+        <li>
+            {{ course['title'] }} (Семестр: {{ course['semester'] }}) —
+            <a href="{{ url_for('course_rating', course_id=course['id']) }}">
+                Відкрити рейтинг
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

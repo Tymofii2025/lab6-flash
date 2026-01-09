@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Студенти</title></head>
+<body>
+    <h1>Список студентів</h1>
+    <a href="/grades">Всі оцінки</a> | <a href="/courses">Список дисциплін</a>
+    <ul>
+        {% for student in students %}
+        <li>
+            {{ student['name'] }} — 
+            <a href="{{ url_for('student_grades', student_id=student['id']) }}">
+                Переглянути оцінки
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Статистика ECTS</title>
+    <style>
+        table { border-collapse: collapse; width: 80%; }
+        th, td { border: 1px solid black; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .col-left { text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Розподіл оцінок за шкалою ECTS</h1>
+    <a href="/">На головну</a> | <a href="/grades">Журнал оцінок</a>
+    <br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Дисципліна</th>
+                <th>A (90-100)</th>
+                <th>B (82-89)</th>
+                <th>C (74-81)</th>
+                <th>D (64-73)</th>
+                <th>E (60-63)</th>
+                <th>F (0-59)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in stats %}
+            <tr>
+                <td class="col-left"><b>{{ row['title'] }}</b></td>
+                <td>{{ row['A'] }}</td>
+                <td>{{ row['B'] }}</td>
+                <td>{{ row['C'] }}</td>
+                <td>{{ row['D'] }}</td>
+                <td>{{ row['E'] }}</td>
+                <td style="color: red;">{{ row['F'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

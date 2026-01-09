@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Всі оцінки</title>
+</head>
+<body>
+    <h1>Журнал всіх оцінок</h1>
+    
+    <div style="background-color: #f8f9fa; padding: 10px; border: 1px solid #ccc; margin-bottom: 15px;">
+        {% if request.cookies.get('session_id') %}
+            <span>Ви увійшли в систему</span> | 
+            <a href="/logout" style="color: red; font-weight: bold;">Вийти з системи</a>
+        {% else %}
+            <a href="/login">Увійти</a>
+        {% endif %}
+    </div>
+
+    <p>
+        <a href="/add_grade"><b>+ Додати нову оцінку</b></a> |
+        <a href="/students">Список студентів</a> | 
+        <a href="/courses">Список дисциплін</a> |
+        <a href="/">На головну</a>
+    </p>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Студент</th>
+                <th>Дисципліна</th>
+                <th>Оцінка</th>
+                <th>Дії</th> </tr>
+        </thead>
+        <tbody>
+            {% for row in grades %}
+            <tr>
+                <td>{{ row['id'] }}</td>
+                <td>{{ row['name'] }}</td>
+                <td>{{ row['title'] }}</td>
+                <td>{{ row['value'] }}</td>
+                <td>
+                    <a href="{{ url_for('edit_grade', id=row['id']) }}">Редагувати</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Редагування оцінки</title>
+</head>
+<body>
+    <h1>Редагування оцінки</h1>
+    
+    <form method="post">
+        <label for="student">Студент:</label><br>
+        <select name="student_id" id="student" required>
+            {% for student in students %}
+                <option value="{{ student['id'] }}" 
+                    {% if student['id'] == grade['id_student'] %}selected{% endif %}>
+                    {{ student['name'] }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="course">Дисципліна:</label><br>
+        <select name="course_id" id="course" required>
+            {% for course in courses %}
+                <option value="{{ course['id'] }}"
+                    {% if course['id'] == grade['id_course'] %}selected{% endif %}>
+                    {{ course['title'] }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="grade">Оцінка:</label><br>
+        <input type="number" name="grade" id="grade" min="0" max="100" 
+               value="{{ grade['value'] }}" required>
+        <br><br>
+
+        <button type="submit">Оновити дані</button>
+    </form>
+
+<hr> <h3>Небезпечна зона</h3>
+    
+    <form action="{{ url_for('delete_grade', id=grade['id']) }}" method="post" 
+          onsubmit="return confirm('Ви впевнені, що хочете видалити цю оцінку? Цю дію не можна скасувати.');">
+        
+        <button type="submit" style="background-color: red; color: white;">
+            Видалити оцінку
+        </button>
+    </form>
+
+    <br>
+
+    <br>
+    <a href="/grades">Скасувати і повернутися</a>
+</body>
+</html>
